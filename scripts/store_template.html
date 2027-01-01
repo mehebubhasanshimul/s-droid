@@ -67,7 +67,8 @@ body.noanim *{animation:none!important;transition:none!important}
  <div class="search"><input id="q" placeholder="অ্যাপ খুঁজুন… যেমন VPN, Password, Kali" oninput="render()"></div>
  <div class="chips" id="chips"></div>
  <h2>⭐ ফিচার্ড অ্যাপ</h2><div class="grid" id="featured"></div>
- <h2>📱 সব অ্যাপ (<span id="count"></span>)</h2><div class="grid" id="grid"></div>
+ <h2>👑 CYBER TEAM HELP-এর নিজস্ব অ্যাপ (<span id="owncount"></span>)</h2><div class="grid" id="owngrid"></div>
+ <h2>🛡 পাবলিক সাইবার সিকিউরিটি অ্যাপ (<span id="count"></span>)</h2><div class="grid" id="grid"></div>
 </section>
 <section id="v-cats" class="view"><h2>🗂 ক্যাটাগরি</h2><div class="grid" id="catgrid"></div></section>
 <section id="v-search" class="view"><h2>🔎 সার্চ</h2><div class="search"><input id="q2" placeholder="নাম, ক্যাটাগরি বা কাজ লিখুন" oninput="document.getElementById('q').value=this.value;render()"></div><div class="grid" id="grid2"></div></section>
@@ -85,7 +86,15 @@ body.noanim *{animation:none!important;transition:none!important}
  <label>বিবরণ *</label><textarea id="p_desc" placeholder="অ্যাপটি কী করে, কার জন্য…"></textarea>
  <p><button class="btn" onclick="submitApp()">রিভিউয়ের জন্য সাবমিট করুন</button></p></div>
 </section>
-<section id="v-settings" class="view"><h2>⚙ সেটিংস</h2><div class="panel">
+<section id="v-settings" class="view"><h2>⚙ সেটিংস</h2>
+<div class="hero" style="text-align:center;padding:30px 18px">
+ <img src="__ICON__" alt="S-Droid" style="width:96px;height:96px;border-radius:26px;object-fit:cover;box-shadow:0 0 30px rgba(0,212,255,.8)">
+ <h1 style="font-size:27px;margin-top:12px">MEHEBUB HASAN SHIMUL</h1>
+ <p style="margin:6px auto">👑 Admin · CYBER TEAM HELP<br>
+ <a href="https://github.com/mehebubhasanshimul" style="color:#7fe7a8;font-weight:800;text-decoration:none">🐙 GitHub: @mehebubhasanshimul</a></p>
+ <p><button class="btn ghost" onclick="go('admin');adminUI()">🔐 Admin Panel</button></p>
+</div>
+<div class="panel">
  <div class="switch"><span>✨ অ্যানিমেশন ও ইফেক্ট</span><input type="checkbox" id="anim" checked style="width:auto" onchange="document.body.classList.toggle('noanim',!this.checked)"></div>
  <div class="switch"><span>🌌 পার্টিকল ব্যাকগ্রাউন্ড</span><input type="checkbox" id="particles" checked style="width:auto"></div>
  <p class="muted"><b>S-Droid স্টোর লিংক</b></p>
@@ -132,8 +141,11 @@ function instBtn(a,i){
 function card(a,i){return `<article class="card" style="animation-delay:${(i%24)*35}ms" onclick="detail(${i})">${iconTag(a)}<h3>${esc(a.name)}</h3><div class="sum">${esc(a.summary)}</div><div class="meta">${a.version?'v'+esc(a.version)+' · ':''}${esc(a.categories.join(', '))}${a.owner&&a.owner!=='mehebubhasanshimul'?' · '+esc(a.owner):''}</div>${instBtn(a,i)}<div class="prog" id="prog-${i}"><i></i></div></article>`}
 function render(){const q=($('q').value||'').toLowerCase();
  const list=APPS.map((a,i)=>[a,i]).filter(([a])=>(cat==='সব'||a.categories.includes(cat))&&(!q||(a.name+' '+a.summary+' '+a.categories.join(' ')+' '+(a.owner||'')).toLowerCase().includes(q)));
- $('grid').innerHTML=list.map(([a,i])=>card(a,i)).join('')||'<p class="muted">কোনো অ্যাপ পাওয়া যায়নি।</p>';
- $('grid2').innerHTML=$('grid').innerHTML;$('count').textContent=list.length;
+ const own=list.filter(([a])=>!a.owner||a.owner==='mehebubhasanshimul');
+ const pub=list.filter(([a])=>a.owner&&a.owner!=='mehebubhasanshimul');
+ $('owngrid').innerHTML=own.map(([a,i])=>card(a,i)).join('')||'<p class="muted">নিজস্ব অ্যাপ পাওয়া যায়নি।</p>';
+ $('grid').innerHTML=pub.map(([a,i])=>card(a,i)).join('')||'<p class="muted">পাবলিক অ্যাপ পাওয়া যায়নি।</p>';
+ $('grid2').innerHTML=list.map(([a,i])=>card(a,i)).join('');$('count').textContent=pub.length;$('owncount').textContent=own.length;
  $('featured').innerHTML=APPS.slice(0,4).map((a,i)=>card(a,i)).join('');
  $('chips').innerHTML=CATS.map(c=>`<button class="chip ${c===cat?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join('');
  $('catgrid').innerHTML=CATS.slice(1).map(c=>`<article class="card" onclick="cat='${c}';render();go('home')"><div class="appicon" style="display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,#0099ff,#39d353)">🗂</div><h3>${c}</h3><div class="sum">${APPS.filter(a=>a.categories.includes(c)).length}টা অ্যাপ</div></article>`).join('')}

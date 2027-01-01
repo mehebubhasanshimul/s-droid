@@ -80,7 +80,7 @@ body.noanim *{animation:none!important;transition:none!important}
  <div class="chips" id="chips"></div>
  <h2>⭐ ফিচার্ড অ্যাপ</h2><div class="grid" id="featured"></div>
  <h2>👑 CYBER TEAM HELP-এর নিজস্ব অ্যাপ (<span id="owncount"></span>)</h2><div class="grid" id="owngrid"></div>
- <h2>🛡 পাবলিক সাইবার সিকিউরিটি অ্যাপ (<span id="count"></span>)</h2><div class="grid" id="grid"></div>
+ <h2>🛡 পাবলিক ওপেন-সোর্স অ্যাপ (<span id="count"></span>)</h2><div class="grid" id="grid"></div><p style="text-align:center"><button class="btn" id="moreBtn" onclick="shown+=60;render()">আরও অ্যাপ দেখাও ⬇</button></p>
 </section>
 <section id="v-cats" class="view"><h2>🗂 ক্যাটাগরি</h2><div class="grid" id="catgrid"></div></section>
 <section id="v-search" class="view"><h2>🔎 সার্চ</h2><div class="search"><input id="q2" placeholder="নাম, ক্যাটাগরি বা কাজ লিখুন" oninput="document.getElementById('q').value=this.value;render()"></div><div class="grid" id="grid2"></div></section>
@@ -156,7 +156,7 @@ body.noanim *{animation:none!important;transition:none!important}
 const BASE=__APPS__;
 let localApps=[];try{localApps=JSON.parse(localStorage.getItem('sd_local_apps')||'[]')}catch(e){}
 const APPS=[...BASE,...localApps];
-const CATS=["সব",...new Set(APPS.flatMap(a=>a.categories))];let cat="সব";
+const CATS=["সব",...new Set(APPS.flatMap(a=>a.categories))];let cat="সব",shown=60;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function iconTag(a){return a.icon?`<img class="appicon" src="${a.icon}" alt="" loading="lazy" onerror="this.outerHTML='<div class=appicon style=display:grid;place-items:center;font-size:26px;font-weight:900;background:linear-gradient(135deg,#0099ff,#39d353)>${esc((a.name||'S')[0])}</div>'">`:`<div class="appicon" style="display:grid;place-items:center;font-size:26px;font-weight:900;background:linear-gradient(135deg,#0099ff,#39d353)">${esc((a.name||'S')[0])}</div>`}
@@ -171,10 +171,10 @@ function render(){const q=($('q').value||'').toLowerCase();
  const own=list.filter(([a])=>!a.owner||a.owner==='mehebubhasanshimul');
  const pub=list.filter(([a])=>a.owner&&a.owner!=='mehebubhasanshimul');
  $('owngrid').innerHTML=own.map(([a,i])=>card(a,i)).join('')||'<p class="muted">নিজস্ব অ্যাপ পাওয়া যায়নি।</p>';
- $('grid').innerHTML=pub.map(([a,i])=>card(a,i)).join('')||'<p class="muted">পাবলিক অ্যাপ পাওয়া যায়নি।</p>';
- $('grid2').innerHTML=list.map(([a,i])=>card(a,i)).join('');$('count').textContent=pub.length;$('owncount').textContent=own.length;
+ $('grid').innerHTML=pub.slice(0,shown).map(([a,i])=>card(a,i)).join('')||'<p class="muted">পাবলিক অ্যাপ পাওয়া যায়নি।</p>';
+ $('grid2').innerHTML=list.slice(0,shown).map(([a,i])=>card(a,i)).join('');$('count').textContent=pub.length;const mb=$('moreBtn');if(mb)mb.style.display=pub.length>shown?'':'none';$('owncount').textContent=own.length;
  $('featured').innerHTML=APPS.slice(0,4).map((a,i)=>card(a,i)).join('');
- $('chips').innerHTML=CATS.map(c=>`<button class="chip ${c===cat?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join('');
+ $('chips').innerHTML=CATS.map(c=>`<button class="chip ${c===cat?'on':''}" onclick="cat='${c}';shown=60;render()">${c}</button>`).join('');
  $('catgrid').innerHTML=CATS.slice(1).map(c=>`<article class="card" onclick="cat='${c}';render();go('home')"><div class="appicon" style="display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,#0099ff,#39d353)">🗂</div><h3>${c}</h3><div class="sum">${APPS.filter(a=>a.categories.includes(c)).length}টা অ্যাপ</div></article>`).join('')}
 function detail(i){const a=APPS[i];
  $('sheet').innerHTML=`<div class="row">${iconTag(a)}<div><h2 style="margin:0">${esc(a.name)}</h2>

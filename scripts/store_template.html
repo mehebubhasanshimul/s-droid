@@ -54,6 +54,18 @@ nav button span{display:block;font-size:21px}nav button.on{background:linear-gra
 .toast.on{opacity:1;transform:translateX(-50%)}
 @media(min-width:760px){.grid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}}
 body.noanim *{animation:none!important;transition:none!important}
+
+.updwrap{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,4,10,.72);backdrop-filter:blur(8px)}
+.updwrap.on{display:flex}
+.updcard{width:min(430px,100%);border-radius:28px;padding:26px 22px;text-align:center;background:linear-gradient(160deg,rgba(0,50,80,.97),rgba(2,20,14,.98));border:1px solid rgba(0,212,255,.65);box-shadow:0 0 45px rgba(0,212,255,.45),0 0 90px rgba(57,255,20,.18);animation:updpop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes updpop{from{transform:scale(.82) translateY(26px);opacity:0}to{transform:none;opacity:1}}
+.updcard img{width:88px;height:88px;border-radius:24px;object-fit:cover;box-shadow:0 0 30px rgba(0,212,255,.85)}
+.updcard h2{margin:14px 0 4px;font-size:26px}
+.updver{display:inline-block;padding:5px 14px;border-radius:999px;background:linear-gradient(90deg,#00d4ff,#39ff14);color:#02120a;font-weight:900}
+.updlog{text-align:left;margin:16px 4px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.06);color:#d8f6ff;line-height:1.65;font-size:15px;max-height:180px;overflow:auto}
+.updlog li{margin:3px 0}
+.updbtns{display:flex;gap:10px;margin-top:16px}.updbtns .btn{flex:1;padding:14px 8px;font-size:16px}
+#updProg{display:none;margin-top:16px}#updPct{color:#7fe7a8;font-weight:800;margin-top:6px}
 </style></head><body>
 <div id="bg"></div><canvas id="fx"></canvas>
 <header><img src="__ICON__" alt="S-Droid"><div><div class="logo" id="logo">S-Droid</div><div class="tag">CYBER TEAM HELP · MEHEBUB HASAN SHIMUL</div></div><div class="sp"></div>
@@ -92,7 +104,9 @@ body.noanim *{animation:none!important;transition:none!important}
  <h1 style="font-size:27px;margin-top:12px">MEHEBUB HASAN SHIMUL</h1>
  <p style="margin:6px auto">👑 Admin · CYBER TEAM HELP<br>
  <a href="https://github.com/mehebubhasanshimul" style="color:#7fe7a8;font-weight:800;text-decoration:none">🐙 GitHub: @mehebubhasanshimul</a></p>
- <p><button class="btn ghost" onclick="go('admin');adminUI()">🔐 Admin Panel</button></p>
+ <p><button class="btn" id="updBtn" onclick="checkForUpdate(true)">⬆ অ্যাপ আপডেট চেক করুন</button>
+ <button class="btn ghost" onclick="go('admin');adminUI()">🔐 Admin Panel</button></p>
+ <p class="muted" id="updStatus">বর্তমান সংস্করণ v2.1.0</p>
 </div>
 <div class="panel">
  <div class="switch"><span>✨ অ্যানিমেশন ও ইফেক্ট</span><input type="checkbox" id="anim" checked style="width:auto" onchange="document.body.classList.toggle('noanim',!this.checked)"></div>
@@ -103,7 +117,7 @@ body.noanim *{animation:none!important;transition:none!important}
  <a class="btn ghost" href="https://github.com/mehebubhasanshimul/s-droid">GitHub Repo</a></p>
  <p class="muted">Developer: <b>MEHEBUB HASAN SHIMUL</b> · CYBER TEAM HELP<br>
  সব অ্যাপ ওপেন সোর্স; প্রতিটা অ্যাপের সোর্স কোডের লিংক ডিটেইলে আছে। ইনস্টল বাটন সরাসরি ডেভেলপারের GitHub Release থেকে APK নামায়। অজানা উৎস থেকে ইনস্টলের অনুমতি Android চাইতে পারে।</p>
- <p class="muted" id="verLine">S-Droid v2.0.0</p>
+ <p class="muted" id="verLine">S-Droid v2.1.0 · CYBER TEAM HELP</p>
 </div></section>
 <section id="v-admin" class="view"><h2>👑 Admin Panel</h2>
  <div class="panel" id="adminLogin"></div>
@@ -124,6 +138,19 @@ body.noanim *{animation:none!important;transition:none!important}
 </main>
 <nav id="nav"></nav>
 <div class="modal" id="modal" onclick="if(event.target==this)closeM()"><div class="sheet" id="sheet"></div></div>
+
+<div class="updwrap" id="updWrap"><div class="updcard" role="dialog" aria-modal="true">
+ <img src="__ICON__" alt="S-Droid">
+ <h2>🚀 নতুন আপডেট এসেছে!</h2>
+ <div class="updver" id="updVer">v2.1.0</div>
+ <p class="muted" id="updCur">বর্তমান: v2.1.0</p>
+ <div class="updlog" id="updLog"></div>
+ <div id="updProg"><div class="prog" style="display:block"><i id="updBar"></i></div><div id="updPct">ডাউনলোড হচ্ছে… 0%</div></div>
+ <div class="updbtns">
+  <button class="btn ghost" id="updLater" onclick="updateLater()">পরে মনে করাও</button>
+  <button class="btn" id="updNow" onclick="updateNow()">⬆ এখন আপডেট</button>
+ </div>
+</div></div>
 <div class="toast" id="toast"></div>
 <script>
 const BASE=__APPS__;
@@ -231,7 +258,70 @@ function adminAdd(){const e=adminEntry();if(!e.name||!e.repo){toast('নাম �
  localApps.push(e);localStorage.setItem('sd_local_apps',JSON.stringify(localApps));
  APPS.push(e);render();toast('স্টোরে যোগ হয়েছে ✅ (স্থায়ী করতে entry কপি করে repo-তে বসান)')}
 function adminExport(){const e=adminEntry();$('adminOut').textContent=JSON.stringify(e,null,2);copyText($('adminOut').textContent)}
+
+/* ===== S-Droid in-app update popup ===== */
+const APP_VERSION='2.1.0', APP_CODE=3;
+const VERSION_URL='https://raw.githubusercontent.com/mehebubhasanshimul/s-droid/main/android/version.json';
+const DEFAULT_APK='https://github.com/mehebubhasanshimul/s-droid/releases/latest/download/app-debug.apk';
+let pendingUpdate=null;
+function cmpVer(a,b){const x=String(a).replace(/^v/,'').split('.').map(Number),y=String(b).replace(/^v/,'').split('.').map(Number);
+ for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)-(y[i]||0)}return 0}
+window.showUpdatePopup=function(d){
+ if(!d)return false;
+ const code=+d.versionCode||0;
+ if(!(code>APP_CODE||cmpVer(d.version,APP_VERSION)>0))return false;
+ pendingUpdate={version:d.version||'',versionCode:code,apk:d.apk||DEFAULT_APK,
+   changelog:Array.isArray(d.changelog)?d.changelog:(d.changelog?[d.changelog]:['নতুন ফিচার ও উন্নতি'])};
+ $('updVer').textContent='নতুন v'+pendingUpdate.version;
+ $('updCur').textContent='বর্তমান: v'+APP_VERSION+' → নতুন: v'+pendingUpdate.version;
+ $('updLog').innerHTML='<b>✨ যা নতুন:</b><ul style="margin:8px 0 0;padding-left:20px">'+
+   pendingUpdate.changelog.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+ $('updProg').style.display='none';$('updBar').style.width='0%';
+ $('updNow').disabled=false;$('updNow').textContent='⬆ এখন আপডেট';
+ $('updWrap').classList.add('on');
+ const st=$('updStatus');if(st)st.textContent='🚀 নতুন সংস্করণ v'+pendingUpdate.version+' পাওয়া গেছে';
+ return true};
+window.onUpdateCheck=function(state,ver){
+ const st=$('updStatus'),b=$('updBtn');if(b){b.disabled=false;b.textContent='⬆ অ্যাপ আপডেট চেক করুন'}
+ if(state==='latest'){if(st)st.textContent='✅ আপনি সর্বশেষ সংস্করণে আছেন (v'+APP_VERSION+')';toast('✅ সর্বশেষ সংস্করণই আছে')}
+ else if(state==='error'){if(st)st.textContent='⚠️ আপডেট চেক হয়নি — ইন্টারনেট দেখুন';toast('আপডেট চেক হয়নি — ইন্টারনেট দেখুন')}
+ else if(state==='available'&&st)st.textContent='🚀 নতুন সংস্করণ v'+ver+' পাওয়া গেছে'};
+async function checkForUpdate(manual){
+ const b=$('updBtn');if(b&&manual){b.disabled=true;b.textContent='⏳ চেক হচ্ছে…'}
+ if(window.SDroid&&SDroid.checkUpdate){SDroid.checkUpdate(!!manual);return}
+ try{
+  const r=await fetch(VERSION_URL+'?t='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw 0;const d=await r.json();
+  const newer=(+d.versionCode||0)>APP_CODE||cmpVer(d.version,APP_VERSION)>0;
+  if(newer){
+   const remind=+localStorage.getItem('sd_upd_remind_until')||0;
+   const remindCode=+localStorage.getItem('sd_upd_remind_code')||0;
+   if(manual||!(remindCode===(+d.versionCode||0)&&remind>Date.now()))showUpdatePopup(d);
+   onUpdateCheck('available',d.version);
+  }else if(manual)onUpdateCheck('latest');
+ }catch(e){if(manual)onUpdateCheck('error');else{const bb=$('updBtn');if(bb)bb.disabled=false}}
+}
+function updateLater(){
+ if(pendingUpdate){
+  localStorage.setItem('sd_upd_remind_until',Date.now()+24*3600*1000);
+  localStorage.setItem('sd_upd_remind_code',pendingUpdate.versionCode);
+  if(window.SDroid&&SDroid.remindLater)SDroid.remindLater(pendingUpdate.versionCode);
+ }
+ $('updWrap').classList.remove('on');toast('ঠিক আছে — ২৪ ঘণ্টা পর আবার মনে করাবো ⏰')}
+function updateNow(){
+ if(!pendingUpdate)return;
+ $('updProg').style.display='block';$('updPct').textContent='ডাউনলোড হচ্ছে… 0%';
+ $('updNow').disabled=true;$('updNow').textContent='⏳ ডাউনলোড হচ্ছে…';
+ if(window.SDroid&&SDroid.install)SDroid.install(pendingUpdate.apk,'com.cyberteamhelp.sdroid','S-Droid আপডেট v'+pendingUpdate.version);
+ else location.href=pendingUpdate.apk}
+const _prevDl=window.onDlProgress;
+window.onDlProgress=(pkg,pct)=>{if(_prevDl)_prevDl(pkg,pct);
+ if(pkg==='com.cyberteamhelp.sdroid'||$('updWrap').classList.contains('on')){
+  $('updProg').style.display='block';$('updBar').style.width=pct+'%';
+  $('updPct').textContent=pct>=100?'✅ ডাউনলোড শেষ — ইনস্টল স্ক্রিন খুলছে':'ডাউনলোড হচ্ছে… '+pct+'%'}};
+
 render();go('home');
+setTimeout(()=>checkForUpdate(false),1400);
 const cv=$('fx'),cx=cv.getContext('2d');let W,H,ps=[];
 function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;ps=Array.from({length:Math.min(60,W/16)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.6,s:Math.random()*.5+.15,c:Math.random()<.5?'0,212,255':'57,255,20'}))}
 size();addEventListener('resize',size);

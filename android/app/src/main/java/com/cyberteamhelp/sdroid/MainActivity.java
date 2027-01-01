@@ -33,7 +33,8 @@ public class MainActivity extends Activity {
     private WebView web;
     private static final String VERSION_URL =
             "https://raw.githubusercontent.com/mehebubhasanshimul/s-droid/main/android/version.json";
-    private static final int VERSION_CODE = 2;
+    private static final int VERSION_CODE = 3;
+    private static final String VERSION_NAME = "2.1.0";
     private long downloadId = -1;
     private String downloadPkg = "";
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -65,7 +66,7 @@ public class MainActivity extends Activity {
         registerReceiver(onComplete, new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE),
                 Build.VERSION.SDK_INT >= 33 ? Context.RECEIVER_EXPORTED : 0);
         web.loadUrl("file:///android_asset/index.html");
-        checkUpdate();
+        handler.postDelayed(() -> checkUpdate(false), 1600);
     }
 
     public class Bridge {
@@ -77,6 +78,16 @@ public class MainActivity extends Activity {
                 PackageInfo pi = getPackageManager().getPackageInfo(pkg, 0);
                 return pi.versionName == null ? "" : pi.versionName;
             } catch (Exception e) { return ""; }
+        }
+        @JavascriptInterface public void checkUpdate(boolean manual) {
+            runOnUiThread(() -> MainActivity.this.checkUpdate(manual));
+        }
+        @JavascriptInterface public String appVersion() { return VERSION_NAME; }
+        @JavascriptInterface public int appVersionCode() { return VERSION_CODE; }
+        @JavascriptInterface public void remindLater(int code) {
+            getSharedPreferences("sdroid", MODE_PRIVATE).edit()
+                .putLong("remind_until", System.currentTimeMillis() + 24L*3600*1000)
+                .putInt("remind_code", code).apply();
         }
         @JavascriptInterface public void openApp(String pkg) {
             runOnUiThread(() -> {
@@ -145,28 +156,62 @@ public class MainActivity extends Activity {
         }
     };
 
-    private void checkUpdate() {
+    private void checkUpdate(boolean manual) {
         new Thread(() -> {
             try {
-                HttpURLConnection c = (HttpURLConnection) new URL(VERSION_URL).openConnection();
-                c.setConnectTimeout(6000); c.setReadTimeout(6000);
-                BufferedReader br = new BufferedReader(new InputStreamReader(c.getInputStream()));
+                HttpURLConnection c = (HttpURLConnection) new URL(VERSION_URL + "?t=" + System.currentTimeMillis()).openConnection();
+                c.setConnectTimeout(7000); c.setReadTimeout(7000);
+                c.setRequestProperty("Cache-Control", "no-cache");
+                BufferedReader br = new BufferedReader(new InputStreamReader(c.getInputStream(), "UTF-8"));
                 StringBuilder sb = new StringBuilder(); String line;
                 while ((line = br.readLine()) != null) sb.append(line);
-                int code = 0;
-                java.util.regex.Matcher m = java.util.regex.Pattern
-                        .compile("\"versionCode\"\\s*:\\s*(\\d+)").matcher(sb.toString());
-                if (m.find()) code = Integer.parseInt(m.group(1));
-                if (code > VERSION_CODE) {
-                    runOnUiThread(() -> new AlertDialog.Builder(this)
-                            .setTitle("S-Droid আপডেট আছে")
-                            .setMessage("নতুন সংস্করণ এসেছে। এখন আপডেট করবেন?")
-                            .setPositiveButton("আপডেট", (d, w) -> download(
-                                    "https://github.com/mehebubhasanshimul/s-droid/releases/latest/download/app-debug.apk",
-                                    "com.cyberteamhelp.sdroid", "S-Droid"))
-                            .setNegativeButton("পরে", null).show());
+                org.json.JSONObject d = new org.json.JSONObject(sb.toString());
+                int code = d.optInt("versionCode", 0);
+                String version = d.optString("version", "");
+                String apk = d.optString("apk",
+                    "https://github.com/mehebubhasanshimul/s-droid/releases/latest/download/app-debug.apk");
+                org.json.JSONArray log = d.optJSONArray("changelog");
+                StringBuilder changes = new StringBuilder();
+                if (log != null) for (int i = 0; i < log.length(); i++)
+                    changes.append("• ").append(log.optString(i)).append("\n");
+                if (changes.length() == 0) changes.append("• নতুন ফিচার ও উন্নতি\n");
+                boolean newer = code > VERSION_CODE;
+                if (!newer) {
+                    if (manual) runOnUiThread(() -> {
+                        web.evaluateJavascript("window.onUpdateCheck&&onUpdateCheck('latest','" + version + "')", null);
+                        Toast.makeText(this, "✅ সর্বশেষ সংস্করণই আছে (v" + VERSION_NAME + ")", Toast.LENGTH_SHORT).show();
+                    });
+                    return;
                 }
-            } catch (Exception ignored) { }
+                android.content.SharedPreferences prefs = getSharedPreferences("sdroid", MODE_PRIVATE);
+                boolean snoozed = prefs.getInt("remind_code", 0) == code
+                        && prefs.getLong("remind_until", 0) > System.currentTimeMillis();
+                if (snoozed && !manual) return;
+                String payload = d.toString();
+                runOnUiThread(() -> {
+                    web.evaluateJavascript("window.onUpdateCheck&&onUpdateCheck('available','" + version + "')", null);
+                    web.evaluateJavascript("window.showUpdatePopup?showUpdatePopup(" + payload + "):false",
+                        value -> {
+                            if (!"true".equals(value)) {
+                                new AlertDialog.Builder(this)
+                                    .setTitle("🚀 S-Droid আপডেট v" + version)
+                                    .setMessage("বর্তমান: v" + VERSION_NAME + " → নতুন: v" + version + "\n\n✨ যা নতুন:\n" + changes)
+                                    .setPositiveButton("⬆ এখন আপডেট", (dlg, w) ->
+                                        download(apk, "com.cyberteamhelp.sdroid", "S-Droid আপডেট v" + version))
+                                    .setNegativeButton("পরে মনে করাও", (dlg, w) ->
+                                        getSharedPreferences("sdroid", MODE_PRIVATE).edit()
+                                            .putLong("remind_until", System.currentTimeMillis() + 24L*3600*1000)
+                                            .putInt("remind_code", code).apply())
+                                    .show();
+                            }
+                        });
+                });
+            } catch (Exception e) {
+                if (manual) runOnUiThread(() -> {
+                    web.evaluateJavascript("window.onUpdateCheck&&onUpdateCheck('error','')", null);
+                    Toast.makeText(this, "আপডেট চেক হয়নি — ইন্টারনেট দেখুন", Toast.LENGTH_SHORT).show();
+                });
+            }
         }).start();
     }
 

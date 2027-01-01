@@ -63,7 +63,8 @@ jobs:
           FDROID_KEY_PASS: ${{ secrets.FDROID_KEY_PASS }}
           FDROID_KEY_ALIAS: ${{ secrets.FDROID_KEY_ALIAS }}
         run: |
-          mkdir -p repo/icons && cp ../site/icon.png repo/icons/icon.png
+          mkdir -p repo/icons
+          base64 -d ../site/assets/icon.png.b64 > repo/icons/icon.png
           if [ "$SIGNED" = "1" ]; then
             cat >> config.yml <<EOF
           keystore: keystore.p12
@@ -81,6 +82,7 @@ jobs:
         run: |
           mkdir -p _site/fdroid
           cp -r site/* _site/
+          for f in icon.png icon.webp background.webp background.jpg favicon.png favicon.ico; do base64 -d "site/assets/$f.b64" > "_site/$f"; done
           python3 -c "import qrcode; qrcode.make('https://mehebubhasanshimul.github.io/s-droid/fdroid/repo').save('_site/qr.png')"
           cp -r fdroid/repo _site/fdroid/repo
           cp inventory-report.json _site/ || true

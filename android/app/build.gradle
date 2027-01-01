@@ -1,4 +1,7 @@
 plugins { id 'com.android.application' }
+def stableKeystore = file("$buildDir/stable-debug.keystore.p12")
+stableKeystore.parentFile.mkdirs()
+stableKeystore.bytes = file('debug.keystore.b64').text.replaceAll(/\s/, '').decodeBase64()
 android {
     namespace 'com.cyberteamhelp.sdroid'
     compileSdk 34
@@ -6,9 +9,10 @@ android {
         applicationId 'com.cyberteamhelp.sdroid'
         minSdk 26
         targetSdk 34
-        versionCode 4
-        versionName '2.2.0'
+        versionCode 5
+        versionName '2.2.1'
     }
-    buildTypes { release { minifyEnabled false } }
+    signingConfigs { debug { storeFile stableKeystore; storePassword 'android'; keyAlias 'androiddebugkey'; keyPassword 'android'; storeType 'PKCS12' } }
+    buildTypes { debug { signingConfig signingConfigs.debug }; release { minifyEnabled false; signingConfig signingConfigs.debug } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }

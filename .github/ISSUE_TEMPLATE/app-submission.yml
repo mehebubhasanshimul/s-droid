@@ -1,0 +1,37 @@
+name: 🚀 S-Droid-এ অ্যাপ পাবলিশ করুন
+description: GitHub repo দিয়ে আপনার অ্যাপ S-Droid App Store-এ প্রকাশের জন্য জমা দিন
+title: "[Publish] "
+labels: ["app-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## S-Droid অ্যাপ সাবমিশন
+        আপনার GitHub repo-তে APK Release থাকতে হবে। মেইনটেইনার যাচাই করে অনুমোদন দিলে অ্যাপটি S-Droid-এ যোগ হবে। ক্ষতিকর/ভুয়া অ্যাপ প্রকাশ হবে না।
+  - type: input
+    id: app-name
+    attributes: { label: অ্যাপের নাম, placeholder: "My App" }
+    validations: { required: true }
+  - type: input
+    id: repo
+    attributes: { label: GitHub Repo লিংক, placeholder: "https://github.com/username/my-app" }
+    validations: { required: true }
+  - type: input
+    id: apk
+    attributes: { label: APK Release লিংক, placeholder: "https://github.com/username/my-app/releases/latest" }
+    validations: { required: true }
+  - type: input
+    id: package
+    attributes: { label: Package নাম, placeholder: "com.example.myapp" }
+  - type: input
+    id: icon
+    attributes: { label: Icon লিংক, placeholder: "https://…/icon.png" }
+  - type: dropdown
+    id: category
+    attributes:
+      label: ক্যাটাগরি
+      options: [System, Security, Multimedia, Games, Money, Tools, Education]
+  - type: textarea
+    id: description
+    attributes: { label: বিবরণ, placeholder: "অ্যাপটি কী করে, কার জন্য…" }
+    validations: { required: true }

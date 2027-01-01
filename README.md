@@ -6,15 +6,15 @@
 
 **S-Droid by CYBER TEAM HELP** — Developer: **MEHEBUB HASAN SHIMUL**
 
-Mehebub-এর সব Android অ্যাপ এক জায়গায়। এটা F-Droid client-এর repo format ব্যবহার করে, তাই F-Droid অ্যাপে এই repo যোগ করলেই সব অ্যাপ দেখা, ইনস্টল আর আপডেট করা যাবে।
+Mehebub-এর সব Android অ্যাপ এক জায়গায়। এটা S-Droid client-এর repo format ব্যবহার করে, তাই S-Droid অ্যাপে এই repo যোগ করলেই সব অ্যাপ দেখা, ইনস্টল আর আপডেট করা যাবে।
 
-## F-Droid অ্যাপে যোগ করো
+## S-Droid অ্যাপে যোগ করো
 
-1. F-Droid অ্যাপ খোলো → Settings → Repositories → **+**
+1. S-Droid অ্যাপ খোলো → Settings → Repositories → **+**
 2. এই লিংকটা বসাও:
 
 ```text
-https://mehebubhasanshimul.github.io/s-droid/fdroid/repo
+https://mehebubhasanshimul.github.io/s-droid/store
 ```
 
 3. Add চাপো, তারপর refresh করলেই S-Droid-এর অ্যাপগুলো দেখাবে।
@@ -35,4 +35,4 @@ Repo index সাইন করতে একটা keystore লাগে। **Pri
 GitHub Secrets-এ রাখো: `FDROID_KEYSTORE_BASE64`, `FDROID_KEYSTORE_PASS`, `FDROID_KEY_PASS`, `FDROID_KEY_ALIAS`।
 বিস্তারিত: [docs/SIGNING-KEY-BN.md](docs/SIGNING-KEY-BN.md)
 
-Key হারালে F-Droid client পুরোনো repo-কে নতুন key দিয়ে বিশ্বাস করবে না — ব্যবহারকারীদের repo মুছে আবার যোগ করতে হবে। তাই keystore-এর backup নিরাপদ জায়গায় রাখো।
+Key হারালে S-Droid client পুরোনো repo-কে নতুন key দিয়ে বিশ্বাস করবে না — ব্যবহারকারীদের repo মুছে আবার যোগ করতে হবে। তাই keystore-এর backup নিরাপদ জায়গায় রাখো।

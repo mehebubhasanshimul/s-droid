@@ -1,0 +1,228 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>S-Droid — Open Source App Store</title>
+<meta name="description" content="S-Droid by CYBER TEAM HELP — ওপেন সোর্স অ্যাপ স্টোর। GitHub repo দিয়ে অ্যাপ পাবলিশ করুন।">
+<meta name="theme-color" content="#02070d"><link rel="icon" href="__ICON__">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#02070d;color:#eaf6ff;padding-bottom:92px;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:-2;background:#02070d url('__BG__') center/cover no-repeat;filter:brightness(.5)}
+#fx{position:fixed;inset:0;z-index:-1;pointer-events:none}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(2,10,18,.82);border-bottom:1px solid rgba(0,212,255,.35);padding:10px 14px;display:flex;align-items:center;gap:11px}
+header img{width:48px;height:48px;border-radius:14px;object-fit:cover;box-shadow:0 0 18px rgba(0,212,255,.7)}
+.logo{font-size:26px;font-weight:900;background:linear-gradient(90deg,#00d4ff,#fff,#39ff14);-webkit-background-clip:text;background-clip:text;color:transparent;cursor:pointer;user-select:none}
+.tag{font-size:11px;color:#9fdcff}.sp{flex:1}
+.iconbtn{background:rgba(0,60,90,.5);border:1px solid rgba(0,212,255,.5);color:#dff6ff;border-radius:50%;width:42px;height:42px;font-size:19px;cursor:pointer}
+main{max-width:1080px;margin:auto;padding:14px}
+.hero{position:relative;border:1px solid rgba(0,212,255,.5);border-radius:26px;padding:26px 20px;overflow:hidden;background:linear-gradient(120deg,rgba(0,40,70,.75),rgba(0,80,40,.5));box-shadow:0 0 34px rgba(0,212,255,.25)}
+.hero h1{margin:0;font-size:clamp(29px,7vw,50px)}.hero p{color:#cdefff;max-width:640px;line-height:1.55}
+.ring{position:absolute;right:-50px;top:-50px;width:220px;height:220px;border:3px solid rgba(57,255,20,.55);border-top-color:#00d4ff;border-radius:50%;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;background:linear-gradient(90deg,#0099ff,#39d353);color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;box-shadow:0 0 18px rgba(0,212,255,.45)}
+.btn:active{transform:scale(.96)}.btn.ghost{background:rgba(0,40,60,.6);border:1px solid #00d4ff;color:#dff6ff;box-shadow:none}
+.btn.danger{background:linear-gradient(90deg,#ff2d55,#ff7a00)}
+.search{display:flex;gap:9px;margin:16px 0}.search input{flex:1;padding:15px 18px;border-radius:999px;border:1px solid rgba(0,212,255,.55);background:rgba(2,18,30,.9);color:#fff;font-size:16px;outline:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+.chip{white-space:nowrap;padding:9px 15px;border-radius:999px;border:1px solid rgba(0,212,255,.5);background:rgba(2,25,40,.85);color:#dff6ff;cursor:pointer;font-weight:700}
+.chip.on{background:linear-gradient(90deg,#0099ff,#39d353);color:#fff}
+h2{margin:20px 2px 11px;font-size:21px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:13px}
+.card{background:linear-gradient(160deg,rgba(3,28,44,.95),rgba(3,18,26,.95));border:1px solid rgba(0,212,255,.32);border-radius:21px;padding:15px;cursor:pointer;transition:.22s;animation:rise .45s both}
+.card:hover{transform:translateY(-4px);border-color:#39ff14}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1}}
+.appicon{width:64px;height:64px;border-radius:17px;object-fit:cover;background:#04263c;box-shadow:0 0 16px rgba(0,212,255,.4)}
+.card h3{margin:11px 0 3px;font-size:15.5px;line-height:1.25}.sum{color:#a9d8ec;font-size:12.5px;line-height:1.4;min-height:35px}
+.meta{color:#7fe7a8;font-size:12px;font-weight:700;margin:7px 0;word-break:break-all}
+.install{width:100%;padding:10px;border:0;border-radius:999px;background:linear-gradient(90deg,#0099ff,#39d353);color:#fff;font-weight:900;cursor:pointer}
+.install.src{background:rgba(0,40,60,.7);border:1px solid #00d4ff}
+.prog{height:8px;background:#02101c;border-radius:99px;overflow:hidden;margin-top:8px;display:none}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00d4ff,#39ff14);transition:width .3s}
+.view{display:none}.view.on{display:block;animation:rise .3s both}
+.panel{background:rgba(3,22,36,.93);border:1px solid rgba(0,212,255,.4);border-radius:22px;padding:19px;margin:13px 0}
+label{display:block;font-weight:800;margin:13px 0 6px;font-size:14px}
+input,select,textarea{width:100%;padding:13px 14px;border-radius:13px;border:1px solid rgba(0,212,255,.45);background:#02101c;color:#fff;font-size:15px}
+textarea{min-height:90px}pre{white-space:pre-wrap;word-break:break-all;background:#01040a;border:1px solid rgba(57,255,20,.4);border-radius:13px;padding:13px;color:#c8ffd0;font-size:12.5px}
+nav{position:fixed;left:10px;right:10px;bottom:10px;z-index:30;max-width:680px;margin:auto;display:flex;background:rgba(2,16,28,.94);backdrop-filter:blur(18px);border:1px solid rgba(0,212,255,.55);border-radius:24px;padding:7px;box-shadow:0 0 28px rgba(0,212,255,.35)}
+nav button{flex:1;background:none;border:0;color:#9fdcff;padding:8px 2px;border-radius:17px;font-weight:800;font-size:11.5px;cursor:pointer}
+nav button span{display:block;font-size:21px}nav button.on{background:linear-gradient(90deg,#0099ff,#39d353);color:#fff}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(0,4,10,.8);backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}.sheet{background:linear-gradient(170deg,#04263c,#02101c);width:min(700px,100%);max-height:93vh;overflow:auto;border-radius:28px 28px 0 0;padding:22px;border:1px solid rgba(0,212,255,.55);animation:up .3s both}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.row{display:flex;gap:14px;align-items:center}.muted{color:#a9d8ec;line-height:1.6}
+.shot{width:100%;max-height:430px;object-fit:contain;background:#01040a;border-radius:17px;border:1px solid rgba(0,212,255,.35)}
+.perm{display:inline-block;background:rgba(0,80,60,.5);border:1px solid rgba(57,255,20,.45);padding:4px 9px;border-radius:99px;font-size:11px;margin:2px}
+.switch{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid rgba(0,212,255,.2)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#063;color:#fff;padding:11px 18px;border-radius:999px;opacity:0;z-index:60;transition:.3s;font-weight:800;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(min-width:760px){.grid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}}
+body.noanim *{animation:none!important;transition:none!important}
+</style></head><body>
+<div id="bg"></div><canvas id="fx"></canvas>
+<header><img src="__ICON__" alt="S-Droid"><div><div class="logo" id="logo">S-Droid</div><div class="tag">CYBER TEAM HELP · MEHEBUB HASAN SHIMUL</div></div><div class="sp"></div>
+<button class="iconbtn" onclick="go('search')" aria-label="Search">⌕</button><button class="iconbtn" onclick="go('settings')" aria-label="Settings">⚙</button></header>
+<main>
+<section id="v-home" class="view on">
+ <div class="hero"><div class="ring"></div><h1>সব অ্যাপ এক জায়গায় ⚡</h1>
+ <p>S-Droid — সম্পূর্ণ ওপেন সোর্স অ্যাপ স্টোর। CYBER TEAM HELP-এর অ্যাপের পাশাপাশি যাচাই করা পাবলিক সাইবার সিকিউরিটি অ্যাপ। GitHub repo থাকলেই নিজের অ্যাপ পাবলিশের জন্য জমা দিতে পারবেন, রিভিউয়ের পর প্রকাশ হবে।</p>
+ <button class="btn" onclick="go('publish')">🚀 অ্যাপ পাবলিশ করুন</button>
+ <button class="btn ghost" onclick="cat='Security';render();go('home')">🛡 সাইবার সিকিউরিটি অ্যাপ</button></div>
+ <div class="search"><input id="q" placeholder="অ্যাপ খুঁজুন… যেমন VPN, Password, Kali" oninput="render()"></div>
+ <div class="chips" id="chips"></div>
+ <h2>⭐ ফিচার্ড অ্যাপ</h2><div class="grid" id="featured"></div>
+ <h2>📱 সব অ্যাপ (<span id="count"></span>)</h2><div class="grid" id="grid"></div>
+</section>
+<section id="v-cats" class="view"><h2>🗂 ক্যাটাগরি</h2><div class="grid" id="catgrid"></div></section>
+<section id="v-search" class="view"><h2>🔎 সার্চ</h2><div class="search"><input id="q2" placeholder="নাম, ক্যাটাগরি বা কাজ লিখুন" oninput="document.getElementById('q').value=this.value;render()"></div><div class="grid" id="grid2"></div></section>
+<section id="v-publish" class="view"><h2>🚀 অ্যাপ পাবলিশ করুন</h2>
+ <div class="panel"><h3>GitHub Repo দিয়ে অটো-ডিটেক্ট</h3>
+ <p class="muted">আপনার GitHub repo লিংক দিন — অ্যাপের নাম, বিবরণ, আইকন, সর্বশেষ APK Release ও সংস্করণ নিজে নিজে ধরে ফেলবে। তারপর সাবমিট করলে রিভিউয়ের জন্য যাবে; অনুমোদন ছাড়া প্রকাশ হবে না।</p>
+ <label>GitHub Repo লিংক *</label><input id="p_repo" placeholder="https://github.com/username/my-app">
+ <p><button class="btn" onclick="detect()">🔍 অটো-ডিটেক্ট করুন</button></p>
+ <div id="detectOut"></div>
+ <label>অ্যাপের নাম *</label><input id="p_name" placeholder="My App">
+ <label>APK Release লিংক</label><input id="p_apk" placeholder="https://github.com/username/my-app/releases/latest">
+ <label>Package নাম</label><input id="p_pkg" placeholder="com.example.myapp">
+ <label>Icon লিংক</label><input id="p_icon" placeholder="https://…/icon.png">
+ <label>ক্যাটাগরি</label><select id="p_cat"><option>Security</option><option>System</option><option>Privacy</option><option>VPN</option><option>Network</option><option>Multimedia</option><option>Games</option><option>Tools</option><option>Education</option></select>
+ <label>বিবরণ *</label><textarea id="p_desc" placeholder="অ্যাপটি কী করে, কার জন্য…"></textarea>
+ <p><button class="btn" onclick="submitApp()">রিভিউয়ের জন্য সাবমিট করুন</button></p></div>
+</section>
+<section id="v-settings" class="view"><h2>⚙ সেটিংস</h2><div class="panel">
+ <div class="switch"><span>✨ অ্যানিমেশন ও ইফেক্ট</span><input type="checkbox" id="anim" checked style="width:auto" onchange="document.body.classList.toggle('noanim',!this.checked)"></div>
+ <div class="switch"><span>🌌 পার্টিকল ব্যাকগ্রাউন্ড</span><input type="checkbox" id="particles" checked style="width:auto"></div>
+ <p class="muted"><b>S-Droid স্টোর লিংক</b></p>
+ <pre>https://mehebubhasanshimul.github.io/s-droid/</pre>
+ <p><button class="btn" onclick="copyText('https://mehebubhasanshimul.github.io/s-droid/')">লিংক কপি</button>
+ <a class="btn ghost" href="https://github.com/mehebubhasanshimul/s-droid">GitHub Repo</a></p>
+ <p class="muted">Developer: <b>MEHEBUB HASAN SHIMUL</b> · CYBER TEAM HELP<br>
+ সব অ্যাপ ওপেন সোর্স; প্রতিটা অ্যাপের সোর্স কোডের লিংক ডিটেইলে আছে। ইনস্টল বাটন সরাসরি ডেভেলপারের GitHub Release থেকে APK নামায়। অজানা উৎস থেকে ইনস্টলের অনুমতি Android চাইতে পারে।</p>
+ <p class="muted" id="verLine">S-Droid v2.0.0</p>
+</div></section>
+<section id="v-admin" class="view"><h2>👑 Admin Panel</h2>
+ <div class="panel" id="adminLogin"></div>
+ <div class="panel" id="adminMain" style="display:none">
+  <p><button class="btn ghost" onclick="loadSubs()">📥 সাবমিশন লোড করুন</button>
+  <button class="btn danger" onclick="adminLock()">🔒 লক করুন</button></p>
+  <div id="subs"></div>
+  <h3>নতুন অ্যাপ যোগ / এডিট (লোকাল)</h3>
+  <label>নাম</label><input id="a_name"><label>GitHub Repo (owner/name)</label><input id="a_repo" placeholder="username/my-app">
+  <label>APK লিংক</label><input id="a_apk"><label>Package</label><input id="a_pkg">
+  <label>ক্যাটাগরি</label><input id="a_cat" value="Security"><label>বিবরণ</label><textarea id="a_desc"></textarea>
+  <p><button class="btn" onclick="adminAdd()">স্টোরে যোগ করুন</button>
+  <button class="btn ghost" onclick="adminExport()">apps.json entry কপি</button></p>
+  <pre id="adminOut"></pre>
+  <p class="muted">নিরাপত্তা: এই প্যানেল পাসওয়ার্ড-হ্যাশ দিয়ে লক থাকে; আসল প্রকাশের ক্ষমতা GitHub অ্যাকাউন্টের কাছেই — অনুমোদন মানে repo-তে entry যোগ করা।</p>
+ </div>
+</section>
+</main>
+<nav id="nav"></nav>
+<div class="modal" id="modal" onclick="if(event.target==this)closeM()"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const BASE=__APPS__;
+let localApps=[];try{localApps=JSON.parse(localStorage.getItem('sd_local_apps')||'[]')}catch(e){}
+const APPS=[...BASE,...localApps];
+const CATS=["সব",...new Set(APPS.flatMap(a=>a.categories))];let cat="সব";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function iconTag(a){return a.icon?`<img class="appicon" src="${a.icon}" alt="" loading="lazy" onerror="this.outerHTML='<div class=appicon style=display:grid;place-items:center;font-size:26px;font-weight:900;background:linear-gradient(135deg,#0099ff,#39d353)>${esc((a.name||'S')[0])}</div>'">`:`<div class="appicon" style="display:grid;place-items:center;font-size:26px;font-weight:900;background:linear-gradient(135deg,#0099ff,#39d353)">${esc((a.name||'S')[0])}</div>`}
+function instBtn(a,i){
+ if(window.SDroid&&a.package){const v=SDroid.installedVersion(a.package);
+  if(v)return v!==a.version&&a.version?`<button class="install" onclick="event.stopPropagation();installApp(${i})">⬆ আপডেট (v${esc(v)} → v${esc(a.version)})</button>`:`<button class="install" onclick="event.stopPropagation();SDroid.openApp('${a.package}')">▶ খুলুন</button>`}
+ return a.apk?`<button class="install" onclick="event.stopPropagation();installApp(${i})">⬇ ইনস্টল${a.size?' · '+esc(a.size):''}</button>`
+  :`<button class="install src" onclick="event.stopPropagation();location.href='${a.source}'">💻 সোর্স কোড</button>`}
+function card(a,i){return `<article class="card" style="animation-delay:${(i%24)*35}ms" onclick="detail(${i})">${iconTag(a)}<h3>${esc(a.name)}</h3><div class="sum">${esc(a.summary)}</div><div class="meta">${a.version?'v'+esc(a.version)+' · ':''}${esc(a.categories.join(', '))}${a.owner&&a.owner!=='mehebubhasanshimul'?' · '+esc(a.owner):''}</div>${instBtn(a,i)}<div class="prog" id="prog-${i}"><i></i></div></article>`}
+function render(){const q=($('q').value||'').toLowerCase();
+ const list=APPS.map((a,i)=>[a,i]).filter(([a])=>(cat==='সব'||a.categories.includes(cat))&&(!q||(a.name+' '+a.summary+' '+a.categories.join(' ')+' '+(a.owner||'')).toLowerCase().includes(q)));
+ $('grid').innerHTML=list.map(([a,i])=>card(a,i)).join('')||'<p class="muted">কোনো অ্যাপ পাওয়া যায়নি।</p>';
+ $('grid2').innerHTML=$('grid').innerHTML;$('count').textContent=list.length;
+ $('featured').innerHTML=APPS.slice(0,4).map((a,i)=>card(a,i)).join('');
+ $('chips').innerHTML=CATS.map(c=>`<button class="chip ${c===cat?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join('');
+ $('catgrid').innerHTML=CATS.slice(1).map(c=>`<article class="card" onclick="cat='${c}';render();go('home')"><div class="appicon" style="display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,#0099ff,#39d353)">🗂</div><h3>${c}</h3><div class="sum">${APPS.filter(a=>a.categories.includes(c)).length}টা অ্যাপ</div></article>`).join('')}
+function detail(i){const a=APPS[i];
+ $('sheet').innerHTML=`<div class="row">${iconTag(a)}<div><h2 style="margin:0">${esc(a.name)}</h2>
+ <div class="meta">${a.version?'সংস্করণ v'+esc(a.version)+' · ':''}${esc(a.categories.join(', '))}${a.size?' · '+esc(a.size):''}</div>
+ <div class="muted">ডেভেলপার: ${esc(a.developer||a.owner||'MEHEBUB HASAN SHIMUL')}</div></div></div>
+ ${a.shot?`<p><img class="shot" src="${a.shot}" alt=""></p>`:''}
+ <p class="muted">${esc(a.description)}</p>
+ ${a.perms&&a.perms.length?`<p><b>পারমিশন:</b><br>${a.perms.map(p=>`<span class="perm">${esc(p)}</span>`).join('')}</p>`:''}
+ <p class="muted">${a.package?'<b>Package:</b> '+esc(a.package)+'<br>':''}<b>সোর্স:</b> ${esc(a.source||'')}</p>
+ <div id="detailBtn">${instBtn(a,i)}</div><div class="prog" id="prog-d"><i></i></div>
+ <p><a class="btn ghost" href="${a.source}">💻 সোর্স কোড</a> ${a.release?`<a class="btn ghost" href="${a.release}">Release</a>`:''}
+ <button class="btn ghost" onclick="closeM()">বন্ধ</button></p>
+ <p class="muted">ওপেন সোর্স অ্যাপ — ইনস্টলের আগে সোর্স কোড দেখে নিতে পারবেন।</p>`;
+ $('modal').classList.add('on')}
+function closeM(){$('modal').classList.remove('on')}
+function installApp(i){const a=APPS[i];if(!a.apk){location.href=a.source;return}
+ if(window.SDroid){toast('ডাউনলোড শুরু হচ্ছে…');SDroid.install(a.apk,a.package||'',a.name)}
+ else location.href=a.apk}
+window.onDlProgress=(pkg,pct)=>{document.querySelectorAll('.prog').forEach(p=>{p.style.display='block';p.querySelector('i').style.width=pct+'%'});
+ if(pct>=100)toast('ডাউনলোড শেষ — ইনস্টল স্ক্রিন খুলছে')};
+const TABS=[["home","🏠","হোম"],["cats","🗂","ক্যাটাগরি"],["search","🔎","সার্চ"],["publish","🚀","পাবলিশ"],["settings","⚙","সেটিংস"]];
+$('nav').innerHTML=TABS.map(t=>`<button data-v="${t[0]}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('');
+function go(v){document.querySelectorAll('.view').forEach(e=>e.classList.remove('on'));$('v-'+v).classList.add('on');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));scrollTo({top:0,behavior:'smooth'})}
+function toast(m){$('toast').textContent=m;$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),2400)}
+function copyText(t){if(navigator.clipboard)navigator.clipboard.writeText(t);toast('কপি হয়েছে ✅')}
+/* Publish auto-detect */
+async function detect(){const m=$('p_repo').value.trim().match(/github\.com\/([^\/]+)\/([^\/\s#?]+)/);
+ if(!m){toast('সঠিক GitHub repo লিংক দিন');return}
+ const owner=m[1],repo=m[2].replace(/\.git$/,'');$('detectOut').innerHTML='<p class="muted">খুঁজছি…</p>';
+ try{const r=await fetch(`https://api.github.com/repos/${owner}/${repo}`);if(!r.ok)throw 0;const d=await r.json();
+  $('p_name').value=d.name;$('p_desc').value=d.description||'';
+  $('p_icon').value=`https://github.com/${owner}.png?size=256`;
+  let apk='',ver='';
+  const rr=await fetch(`https://api.github.com/repos/${owner}/${repo}/releases/latest`);
+  if(rr.ok){const rel=await rr.json();ver=rel.tag_name;const asset=(rel.assets||[]).find(x=>x.name.endsWith('.apk'));if(asset)apk=asset.browser_download_url}
+  $('p_apk').value=apk||`https://github.com/${owner}/${repo}/releases/latest`;
+  $('detectOut').innerHTML=`<div class="row"><img class="appicon" src="https://github.com/${owner}.png?size=128" alt=""><div><b>${esc(d.name)}</b><div class="muted">${esc(d.description||'')}<br>⭐ ${d.stargazers_count} · ${esc(d.language||'')} ${ver?'· সর্বশেষ '+esc(ver):''} ${apk?'· APK পাওয়া গেছে ✅':'· APK Release পাওয়া যায়নি (সোর্স হিসেবে যাবে)'}</div></div></div>`;
+ }catch(e){$('detectOut').innerHTML='<p class="muted">Repo পাওয়া যায়নি বা GitHub সীমা শেষ — হাতে তথ্য দিন।</p>'}}
+function submitApp(){const v=id=>$(id).value.trim();
+ if(!v('p_name')||!v('p_repo')||!v('p_desc')){toast('নাম, Repo ও বিবরণ লাগবে');return}
+ const body=`## অ্যাপ পাবলিশ সাবমিশন\n\n- **নাম:** ${v('p_name')}\n- **GitHub Repo:** ${v('p_repo')}\n- **APK Release:** ${v('p_apk')}\n- **Package:** ${v('p_pkg')}\n- **Icon:** ${v('p_icon')}\n- **ক্যাটাগরি:** ${v('p_cat')}\n\n### বিবরণ\n${v('p_desc')}\n\n---\nরিভিউ: APK যাচাই করে অনুমোদন/বাতিল করুন।`;
+ location.href='https://github.com/mehebubhasanshimul/s-droid/issues/new?labels=app-submission&title='+encodeURIComponent('[Publish] '+v('p_name'))+'&body='+encodeURIComponent(body)}
+/* Hidden admin: tap logo 7 times */
+let taps=0,tapT=0;
+$('logo').onclick=()=>{const n=Date.now();if(n-tapT>2500)taps=0;tapT=n;if(++taps>=7){taps=0;go('admin');adminUI()}};
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));
+ return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function adminUI(){const has=!!localStorage.getItem('sd_admin_hash');
+ const sess=+sessionStorage.getItem('sd_admin_until')||0;
+ if(sess>Date.now()){$('adminLogin').style.display='none';$('adminMain').style.display='block';return}
+ $('adminMain').style.display='none';$('adminLogin').style.display='block';
+ $('adminLogin').innerHTML=has?`<h3>🔐 Admin লগইন</h3><label>পাসওয়ার্ড</label><input type="password" id="adm_pw">
+  <p><button class="btn" onclick="adminLogin()">লগইন</button></p>`
+ :`<h3>🔐 Admin পাসওয়ার্ড সেট করুন</h3><p class="muted">প্রথমবার — নিজের গোপন পাসওয়ার্ড দিন। শুধু হ্যাশ সংরক্ষিত হবে।</p>
+  <label>নতুন পাসওয়ার্ড</label><input type="password" id="adm_pw"><label>আবার দিন</label><input type="password" id="adm_pw2">
+  <p><button class="btn" onclick="adminSetup()">সেট করুন</button></p>`}
+async function adminSetup(){const p=$('adm_pw').value;
+ if(p.length<6||p!==$('adm_pw2').value){toast('কমপক্ষে ৬ অক্ষর, দুইবার একই পাসওয়ার্ড দিন');return}
+ const salt=Math.random().toString(36).slice(2);localStorage.setItem('sd_admin_salt',salt);
+ localStorage.setItem('sd_admin_hash',await sha(salt+p));adminUnlock()}
+async function adminLogin(){const salt=localStorage.getItem('sd_admin_salt')||'';
+ if(await sha(salt+$('adm_pw').value)===localStorage.getItem('sd_admin_hash'))adminUnlock();
+ else toast('ভুল পাসওয়ার্ড ❌')}
+function adminUnlock(){sessionStorage.setItem('sd_admin_until',Date.now()+30*60000);adminUI();toast('Admin আনলক ✅')}
+function adminLock(){sessionStorage.removeItem('sd_admin_until');go('home');toast('Admin লক হয়েছে 🔒')}
+async function loadSubs(){$('subs').innerHTML='<p class="muted">লোড হচ্ছে…</p>';
+ try{const r=await fetch('https://api.github.com/repos/mehebubhasanshimul/s-droid/issues?labels=app-submission&state=open');
+  const list=await r.json();
+  $('subs').innerHTML=list.length?list.map(x=>`<div class="panel"><b>${esc(x.title)}</b>
+   <p class="muted">${esc((x.body||'').slice(0,400))}</p>
+   <p><a class="btn" href="${x.html_url}">✅ যাচাই / অনুমোদন</a> <a class="btn danger" href="${x.html_url}">❌ বাতিল (Issue বন্ধ করুন)</a></p></div>`).join('')
+  :'<p class="muted">কোনো অপেক্ষমাণ সাবমিশন নেই।</p>'}
+ catch(e){$('subs').innerHTML='<p class="muted">লোড হয়নি — GitHub-এ Issues দেখুন।</p>'}}
+function adminEntry(){const v=id=>$(id).value.trim();const parts=v('a_repo').split('/');
+ return{name:v('a_name'),owner:parts[0]||'',repo:parts[1]||v('a_repo'),package:v('a_pkg'),
+ categories:[v('a_cat')||'Security'],summary:v('a_desc').slice(0,80),description:v('a_desc'),
+ apk:v('a_apk'),source:'https://github.com/'+v('a_repo'),release:'https://github.com/'+v('a_repo')+'/releases/latest',
+ icon:parts[0]?`https://github.com/${parts[0]}.png?size=256`:'',version:'',developer:parts[0]||''}}
+function adminAdd(){const e=adminEntry();if(!e.name||!e.repo){toast('নাম ও repo লাগবে');return}
+ localApps.push(e);localStorage.setItem('sd_local_apps',JSON.stringify(localApps));
+ APPS.push(e);render();toast('স্টোরে যোগ হয়েছে ✅ (স্থায়ী করতে entry কপি করে repo-তে বসান)')}
+function adminExport(){const e=adminEntry();$('adminOut').textContent=JSON.stringify(e,null,2);copyText($('adminOut').textContent)}
+render();go('home');
+const cv=$('fx'),cx=cv.getContext('2d');let W,H,ps=[];
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;ps=Array.from({length:Math.min(60,W/16)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.6,s:Math.random()*.5+.15,c:Math.random()<.5?'0,212,255':'57,255,20'}))}
+size();addEventListener('resize',size);
+(function loop(){requestAnimationFrame(loop);cx.clearRect(0,0,W,H);if(!$('particles').checked)return;
+ for(const p of ps){p.y-=p.s;if(p.y<-4){p.y=H+4;p.x=Math.random()*W}cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle=`rgba(${p.c},.7)`;cx.fill()}})();
+</script></body></html>

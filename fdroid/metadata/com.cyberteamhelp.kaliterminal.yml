@@ -1,0 +1,11 @@
+Categories: [Security, System]
+License: Unknown
+AuthorName: "MEHEBUB HASAN SHIMUL"
+SourceCode: https://github.com/mehebubhasanshimul/repo-cth-kali-terminal
+IssueTracker: https://github.com/mehebubhasanshimul/repo-cth-kali-terminal/issues
+Name: "CTH Kali Terminal"
+Summary: "Termux দিয়ে Kali NetHunter Rootless"
+Description: |-
+  রুট ছাড়া Kali টার্মিনাল ও XFCE ডেস্কটপ (VNC)। রুটলেস বলে মনিটর মোড/ইনজেকশন চলবে না।
+  
+  S-Droid by CYBER TEAM HELP — Developer: MEHEBUB HASAN SHIMUL

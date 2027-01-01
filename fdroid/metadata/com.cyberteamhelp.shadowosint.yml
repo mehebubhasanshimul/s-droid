@@ -1,0 +1,11 @@
+Categories: [Security]
+License: Unknown
+AuthorName: "MEHEBUB HASAN SHIMUL"
+SourceCode: https://github.com/mehebubhasanshimul/shadow-osint-app
+IssueTracker: https://github.com/mehebubhasanshimul/shadow-osint-app/issues
+Name: "SHADOW OSINT"
+Summary: "পাবলিক তথ্য দিয়ে OSINT চেক টুল"
+Description: |-
+  ইউজারনেম, ইমেইল, ফোন, IP, ডোমেইনের পাবলিক তথ্য চেক। শুধু নিজের বা অনুমতি থাকা তথ্যে ব্যবহার করুন।
+  
+  S-Droid by CYBER TEAM HELP — Developer: MEHEBUB HASAN SHIMUL
